@@ -1,0 +1,63 @@
+# Copyright 2026 Raghavendra Rao, https://raghavt.blog
+# SPDX-License-Identifier: Apache-2.0
+# Demo script, not for production. Use at your own risk.
+
+name: fraud-investigation
+
+services:
+  # MinIO closed its own images. This is the maintained community build of it, renamed silo.
+  lake:
+    image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z@sha256:e4c99e238f95c277084ff4ea3d1767cda5cd53739d1405d86f5bb6cfa5022d8f
+    # A folder under /data is a bucket.
+    entrypoint: ["sh", "-c", "mkdir -p /data/lake && exec silo server /data --console-address :9001"]
+    environment:
+      MINIO_ROOT_USER: demo
+      MINIO_ROOT_PASSWORD: demodemo
+    volumes:
+      - lake-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/minio/health/ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+      start_interval: 1s
+    ports:
+      - "127.0.0.1:9001:9001"
+    mem_limit: 512m
+    restart: "no"
+
+  postgres:
+    image: docker.enterprisedb.com/k8s/postgresql:18.7-minimal-ubi9@sha256:f4a21492daa5fed9bba25708c81520a4a38e90946f2d08a2a4c528ada21dd523
+    depends_on:
+      lake: {condition: service_healthy}
+    init: true
+    entrypoint: ["bash", "/postgres/start.sh"]
+    environment:
+      PGDATA: /var/lib/pgsql/data
+    volumes:
+      - postgres-data:/var/lib/pgsql
+      # EDB ships the two extensions as images that hold only their files. Kubernetes mounts them the same way.
+      - type: image
+        source: docker.enterprisedb.com/k8s/pgaa-pg:1.12.0-202611180655-18-el-9@sha256:0a3f619cec8f3a2d61d86ffb8b66d8440a07774490ecce318b177a915d8ed6a0
+        target: /extensions/pgaa
+      - type: image
+        source: docker.enterprisedb.com/k8s/pgfs-pg:4.0.0-202612211217-18-el-9@sha256:ebf84a961b467ede7f48e2e43cec95f4255583ccbc7cfa3a0a6ad2e0f4868eed
+        target: /extensions/pgfs
+      - ./files/postgres:/postgres:ro
+      - ./files/steps:/steps:ro
+    healthcheck:
+      # Over TCP: while the seed runs, the server does not listen there. lab.seed is written last.
+      test: ["CMD-SHELL", "psql -h 127.0.0.1 -U postgres -d bank -v ON_ERROR_STOP=1 -tAc 'select 1/count(*) from lab.seed'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+      start_interval: 1s
+    shm_size: 512m
+    mem_limit: 2560m
+    restart: "no"
+
+volumes:
+  lake-data:
+  postgres-data:

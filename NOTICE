@@ -1,0 +1,21 @@
+raghavt-labwork
+Copyright 2026 Raghavendra Rao (https://raghavt.blog)
+
+DEMO SCRIPTS, NOT FOR PRODUCTION
+These scripts were written to demonstrate use cases in blog posts and videos.
+They are not intended for production systems. They use invented data, simple
+passwords and settings chosen for a laptop. Test them in your own environment,
+at your own risk. They come without warranty or support, as described in
+sections 7 and 8 of the LICENSE.
+
+LICENSES
+- Scripts, SQL and configuration files: Apache License 2.0, see LICENSE.
+- README text and diagrams: Creative Commons Attribution-NonCommercial 4.0
+  International, https://creativecommons.org/licenses/by-nc/4.0/
+- Photo, logo, banner and buttons shown in the README: all rights reserved.
+
+NOT COVERED
+Container images and software that the scripts download, including EDB software,
+are not part of this repository and keep their own licenses and terms.
+Product names and trademarks belong to their owners. This is a personal project,
+not an official product of any company.

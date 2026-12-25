@@ -1,0 +1,46 @@
+<p>
+<a href="https://raghavt.blog">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/trraghav/trraghav/main/assets/banner-dark.png">
+  <img src="https://raw.githubusercontent.com/trraghav/trraghav/main/assets/banner-light.png" width="100%" alt="Databases in my roots, AI in my craft. Raghav. Postgres since 2009, databases since 2000.">
+</picture>
+</a>
+</p>
+
+# raghavt-labwork
+
+Scripts and steps from my blog posts at [raghavt.blog](https://raghavt.blog) and my videos on [YouTube](https://www.youtube.com/@GroundTruthWithRaghav). Each folder is one use case that you can run yourself with Docker.
+
+<a href="https://raghavt.blog"><img src="https://raw.githubusercontent.com/trraghav/trraghav/main/assets/btn-blog.png" height="44" alt="Read the blog"></a>&nbsp;
+<a href="https://www.youtube.com/@GroundTruthWithRaghav"><img src="https://raw.githubusercontent.com/trraghav/trraghav/main/assets/btn-youtube.png" height="44" alt="Watch on YouTube"></a>&nbsp;
+<a href="https://raghavt.blog/support"><img src="https://raw.githubusercontent.com/trraghav/trraghav/main/assets/btn-support.png" height="44" alt="Support my work"></a>
+
+> [!WARNING]
+> **Demo scripts, not for production.** They show how something works, with invented data, simple passwords and laptop settings. Test them in your own environment, at your own risk. There is no warranty or support.
+
+## Use cases
+
+| Use case | What it shows | EDB token |
+|---|---|---|
+| [fraud-investigation](fraud-investigation/) | Find card fraud in Postgres with EDB Analytics Accelerator (PGAA) | **Mandatory** |
+
+## Download
+
+```sh
+git clone https://github.com/trraghav/raghavt-labwork.git
+```
+
+Or choose **Code > Download ZIP** at the top of this page. Then follow the README in the folder of the use case.
+
+## EDB token
+
+Use cases marked **Mandatory** use EDB extensions, which Docker downloads from EDB's registry. You need your own EDB subscription token. This repository contains no token. Never commit or share yours.
+
+## Copyright and license
+
+Copyright 2026 Raghavendra Rao.
+
+- Scripts, SQL and configuration: [Apache License 2.0](LICENSE). You may use and change them; keep the copyright notice.
+- README text and diagrams: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+- My photo, logo, banner and buttons shown on this page: all rights reserved.
+- EDB software and other container images keep their own licenses. See [NOTICE](NOTICE).

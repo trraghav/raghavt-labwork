@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Copyright 2026 Raghavendra Rao
+# SPDX-License-Identifier: Apache-2.0
+# Stops a commit that contains a token, a private key or an .env file.
+# Turn it on once in each clone: git config core.hooksPath .githooks
+set -euo pipefail
+
+bad=0
+stop() { echo "BLOCKED: $1" >&2; bad=1; }
+
+# The secrets of a private .env, if one is set: git config labwork.privateEnv <file>
+secrets=$(mktemp); trap 'rm -f "$secrets"' EXIT
+private=$(git config labwork.privateEnv || true)
+if [ -n "$private" ]; then
+  [ -r "$private" ] || { echo "BLOCKED: cannot read $private" >&2; exit 1; }
+  grep -E '^[A-Za-z_]*(TOKEN|SECRET|PASSWORD|KEY)[A-Za-z_]*=' "$private" | cut -d= -f2- | tr -d "\"' " | grep -E '.{8,}' > "$secrets" || true
+fi
+
+# 32 hex characters is the shape of an EDB token; image digests have 64 and pass.
+shapes='(^|[^0-9A-Za-z])[0-9a-fA-F]{32}([^0-9A-Za-z]|$)|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|BEGIN [A-Z ]*PRIVATE KEY|"auth"[[:space:]]*:'
+
+while IFS= read -r -d '' file; do
+  case "${file##*/}" in .env|.env.*|*.pem|*.key) stop "$file must not be committed" ;; esac
+  # What is staged, not what is on disk. File names only, so the secret is never printed.
+  if git show ":$file" | LC_ALL=C grep -aE -- "$shapes" >/dev/null; then
+    [ "$file" = .githooks/pre-commit ] || stop "$file contains something that looks like a token or key"
+  fi
+  if [ -s "$secrets" ] && git show ":$file" | LC_ALL=C grep -aF -f "$secrets" >/dev/null; then
+    stop "$file contains a secret from the private .env"
+  fi
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+exit $bad
