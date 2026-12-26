@@ -1,5 +1,7 @@
 # Turn Postgres into an AI fraud analyst
 
+[Read the post](https://raghavt.blog/turn-postgres-into-an-ai-fraud-analyst-with-edb-extensions) · [Watch the video](https://www.youtube.com/watch?v=Am13gAejTKw)
+
 A card pays in Mumbai and two minutes later in Singapore. The bank blocks it. Was it a thief or the customer?
 
 An AI agent inside Postgres collects the evidence: live payments, three years of history in object storage, the bank's policy, closed cases and the travel desk. It drafts the case, and the analyst decides. The bank, the people, the cards and the policy are invented.
