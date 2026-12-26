@@ -1,0 +1,85 @@
+# Copyright 2026 Raghavendra Rao, https://raghavt.blog
+# SPDX-License-Identifier: Apache-2.0
+# Demo script, not for production. Use at your own risk.
+
+name: fraud-agent
+
+services:
+  # MinIO closed its own images. This is the maintained community build of it, renamed silo.
+  lake:
+    image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z@sha256:e4c99e238f95c277084ff4ea3d1767cda5cd53739d1405d86f5bb6cfa5022d8f
+    # A folder under /data is a bucket: one for the payments, one for the policy.
+    entrypoint: ["sh", "-c", "mkdir -p /data/lake /data/policies && exec silo server /data --console-address :9001"]
+    environment:
+      MINIO_ROOT_USER: demo
+      MINIO_ROOT_PASSWORD: demodemo
+    volumes:
+      - lake-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/minio/health/ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+      start_interval: 1s
+    ports:
+      - "127.0.0.1:9001:9001"
+    mem_limit: 512m
+    restart: "no"
+
+  postgres:
+    # The standard image includes pgvector, which AIDB needs.
+    image: docker.enterprisedb.com/k8s/postgresql:18.7-standard-ubi9@sha256:77cedf86872cca190907a355fa26d80ed3a088d81912f62688e02d2f92e7af8c
+    depends_on:
+      lake: {condition: service_healthy}
+    init: true
+    entrypoint: ["bash", "/postgres/start.sh"]
+    environment:
+      PGDATA: /var/lib/pgsql/data
+    volumes:
+      - postgres-data:/var/lib/pgsql
+      # EDB ships the extensions as images that hold only their files. Kubernetes mounts them the same way.
+      - type: image
+        source: docker.enterprisedb.com/k8s/pgaa-pg:1.12.0-202611180655-18-el-9@sha256:0a3f619cec8f3a2d61d86ffb8b66d8440a07774490ecce318b177a915d8ed6a0
+        target: /extensions/pgaa
+      - type: image
+        source: docker.enterprisedb.com/k8s/pgfs-pg:4.0.0-202612211217-18-el-9@sha256:ebf84a961b467ede7f48e2e43cec95f4255583ccbc7cfa3a0a6ad2e0f4868eed
+        target: /extensions/pgfs
+      - type: image
+        source: docker.enterprisedb.com/k8s/aidb-pg:7.11.0-202612212001-18-el-9@sha256:6430dd14fd65d35471009dc30784a32be6320adfa55117b11bbe17733935bffa
+        target: /extensions/aidb
+      - ./files/postgres:/postgres:ro
+      - ./files/docs:/docs:ro
+      - ./files/sql:/sql:ro
+      - ./files/steps:/steps:ro
+    healthcheck:
+      # Over TCP: while the seed runs, the server does not listen there. lab.seed is written last.
+      test: ["CMD-SHELL", "psql -h 127.0.0.1 -U postgres -d bank -v ON_ERROR_STOP=1 -tAc 'select 1/count(*) from lab.seed'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 90s
+      start_interval: 1s
+    shm_size: 512m
+    mem_limit: 5632m
+    restart: "no"
+
+  # The travel desk of the bank, a small MCP server. The agent asks it over the network.
+  travel:
+    image: python:3.14.11-alpine@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193
+    command: ["python", "-u", "/travel/server.py"]
+    volumes:
+      - ./files/travel:/travel:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+      start_interval: 1s
+    mem_limit: 64m
+    restart: "no"
+
+volumes:
+  lake-data:
+  postgres-data:

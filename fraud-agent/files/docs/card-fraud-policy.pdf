@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 1072 >>
+stream
+BT /F1 16 Tf 72 752.0 Td (Demo Bank: card fraud policy) Tj ET
+BT /F1 13 Tf 72 715.2 Td (1. Why a card gets blocked) Tj ET
+BT /F1 10.5 Tf 72 696.9 Td (A card that pays in two countries within ten minutes raises an alert.) Tj ET
+BT /F1 10.5 Tf 72 678.5 Td (An analyst blocks the card first. The investigation comes after that.) Tj ET
+BT /F1 13 Tf 72 641.8 Td (2. The class of a blocked card) Tj ET
+BT /F1 10.5 Tf 72 623.4 Td (Compare the payments of the alert with the years before the alert. Check) Tj ET
+BT /F1 10.5 Tf 72 605.0 Td (the classes in this order. The first class that fits is the result.) Tj ET
+BT /F1 10.5 Tf 72 586.6 Td (Likely theft, if both are true: before the alert the card never paid in the) Tj ET
+BT /F1 10.5 Tf 72 568.2 Td (second country; and there is no travel notice.) Tj ET
+BT /F1 10.5 Tf 72 549.9 Td (Likely family, if this is true: before the alert the card paid in the second) Tj ET
+BT /F1 10.5 Tf 72 531.5 Td (country regularly for at least twelve months.) Tj ET
+BT /F1 10.5 Tf 72 513.1 Td (Unclear, if neither of the two classes fits.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 951 >>
+stream
+BT /F1 13 Tf 72 757.2 Td (3. What to do next) Tj ET
+BT /F1 10.5 Tf 72 738.9 Td (Likely theft: keep the card blocked, call the customer on the registered) Tj ET
+BT /F1 10.5 Tf 72 720.5 Td (phone number, and send a new card.) Tj ET
+BT /F1 10.5 Tf 72 702.1 Td (Likely family: call the customer to confirm that a relative uses the card.) Tj ET
+BT /F1 10.5 Tf 72 683.8 Td (After that the analyst may unblock it, and offers the relative a card.) Tj ET
+BT /F1 10.5 Tf 72 665.4 Td (Unclear: call the customer before anything else.) Tj ET
+BT /F1 13 Tf 72 628.6 Td (4. Who decides) Tj ET
+BT /F1 10.5 Tf 72 610.2 Td (Only an analyst blocks or unblocks a card. An assistant or agent collects) Tj ET
+BT /F1 10.5 Tf 72 591.9 Td (the evidence and drafts the case. It never changes the status of a card.) Tj ET
+BT /F1 13 Tf 72 555.1 Td (5. Card numbers) Tj ET
+BT /F1 10.5 Tf 72 536.8 Td (Nobody needs the full card number for an investigation. Use the card id.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000001342 00000 n 
+0000001468 00000 n 
+0000002470 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2596
+%%EOF
