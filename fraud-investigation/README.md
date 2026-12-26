@@ -1,5 +1,8 @@
 # Find card fraud in Postgres with PGAA
 
+**Read the post:** [Finding Card Fraud in Postgres with PGAA](https://raghavt.blog/finding-card-fraud-in-postgres-with-pgaa)<br>
+**Watch the video:** [Postgres Analytics with EDB PGAA: 3 Years of Payments, One Query](https://www.youtube.com/watch?v=YfxSHpcsWTY)
+
 At 2:14 a.m. a card pays in Mumbai. Two minutes later it pays in Singapore, then three more times. To decide, an analyst needs what happened seconds ago, what is normal for this card, and who the customer is.
 
 EDB Analytics Accelerator (PGAA) keeps a second copy of the payments, stored by column in open Iceberg files, and follows every new payment. The bank, the card and all payments are invented.
@@ -52,6 +55,19 @@ docker compose exec postgres sh /steps/5-limits.sh
 | 5 | Shows three limits: no primary key, `UPDATE` on the copy, a column added later | `limits_confirmed=3` |
 
 Times depend on your machine.
+
+## How this matches the post
+
+[The post](https://raghavt.blog/finding-card-fraud-in-postgres-with-pgaa) explains each step and lets you type the SQL yourself. Here the same story is in scripts. Use one or the other, not both at once: they both need port 9001.
+
+| Step in the post | Here |
+|---|---|
+| 1 to 4: token, files, start, create the data | `docker login` and `docker compose up -d --wait`. The data is created for you |
+| 5: Turn on the copy | `1-turn-on-the-copy.sh` |
+| 6: Steal the card | `2-steal-the-card.sh` |
+| 7: Find it | `3-hunt.sh` |
+| 8: See who it is, and block the card | `4-block-the-card.sh` |
+| Not in the post | `5-limits.sh` |
 
 ## Look around
 

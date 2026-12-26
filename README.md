@@ -20,9 +20,9 @@ Scripts and steps from my blog posts at [raghavt.blog](https://raghavt.blog) and
 
 ## Use cases
 
-| Use case | What it shows | EDB token |
-|---|---|---|
-| [fraud-investigation](fraud-investigation/) | Find card fraud in Postgres with EDB Analytics Accelerator (PGAA) | **Mandatory** |
+| Use case | What it shows | Post | Video | EDB token |
+|---|---|---|---|---|
+| [fraud-investigation](fraud-investigation/) | Find card fraud in Postgres with EDB Analytics Accelerator (PGAA) | [Read](https://raghavt.blog/finding-card-fraud-in-postgres-with-pgaa) | [Watch](https://www.youtube.com/watch?v=YfxSHpcsWTY) | **Mandatory** |
 
 ## Download
 
