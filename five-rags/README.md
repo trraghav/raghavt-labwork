@@ -4,15 +4,17 @@
 
 An AI model has never read your manual, so it guesses. RAG (retrieval-augmented generation) finds the right page in your database first, and lets the model read it before it answers. There are five common ways to find that page. This lab builds all five.
 
+![The five types and when to use them. Vector: start here. Hybrid: names and codes. Graph: connections. Agentic: more than one search. Multimodal: pictures.](overview.png)
+
 You are a shop that sells coffee machines. Five questions come in, and each needs another type:
 
 | Type | Question | How it finds the answer |
 |---|---|---|
-| Vector | My coffee tastes weak. What do I do? | by meaning |
-| Hybrid | What does error E4 mean? | by meaning, and by the exact word |
-| Graph | What if Supplier A closes? Which machines are affected? | by following links |
-| Agentic | I am Anna. My machine leaks. Is the repair free? | the model decides where to look |
-| Multimodal | a photo of a red light, and "What does this light mean?" | by comparing pictures |
+| [Vector](#step-4-vector-rag) | My coffee tastes weak. What do I do? | by meaning |
+| [Hybrid](#step-5-hybrid-rag) | What does error E4 mean? | by meaning, and by the exact word |
+| [Graph](#step-6-graphrag) | What if Supplier A closes? Which machines are affected? | by following links |
+| [Agentic](#step-7-agentic-rag) | I am Anna. My machine leaks. Is the repair free? | the model decides where to look |
+| [Multimodal](#step-8-multimodal-rag) | a photo of a red light, and "What does this light mean?" | by comparing pictures |
 
 There are two tracks, with the same data, the same questions and the same models:
 
@@ -25,9 +27,24 @@ You can do Track A alone: skip every part named "Track B". The shop, the people 
 > **Demo scripts, not for production.** The passwords are simple, and EDB's extension images are mounted in plain Docker, which is fine for a demo only. Test it in your own environment, at your own risk.
 
 > [!IMPORTANT]
-> **Track B needs your own EDB token.** Docker downloads the EDB images from EDB's registry, so Track B needs your own EDB subscription token. Track A needs no token. No token is included here. Never commit or share yours.
+> **Track B needs your own EDB token.** It downloads images from EDB's registry. Track A needs no token. Never commit or share yours.
 
-### Five words you need
+## In a hurry?
+
+These commands take you to the first answer, vector RAG on Track A. You need Docker with 8 GB of memory, and 20 GB of free disk. The first run downloads the container images and 3.6 GB of models.
+
+```
+git clone https://github.com/trraghav/raghavt-labwork.git
+cd raghavt-labwork/five-rags
+docker compose up -d --wait open-app
+docker compose exec open-app sh 1-prepare.sh
+docker compose exec open-app python 3-load.py
+docker compose exec open-app python 4-vector.py
+```
+
+Then go on with [step 5](#step-5-hybrid-rag), or read from here to understand each step. To remove everything: `docker compose down -v`.
+
+## Five words you need
 
 - **LLM**: the AI model that reads and writes text.
 - **Chunk**: a small piece of a longer text, here one line of the manual.
@@ -189,7 +206,7 @@ docker compose exec edb-postgres psql -X -v ON_ERROR_STOP=1 -f 3-load.sql
  Error E9: the drip tray is full. Empty it.          |     384 | {-0.06808112,-0.016111024,0.041840535}
 ```
 
-The numbers are the same on both tracks, because the embedding model is the same.
+The numbers are almost the same on both tracks, because the embedding model is the same. Only the last digits can differ.
 
 ## Step 4. Vector RAG
 
@@ -557,4 +574,4 @@ AGE is 1.7.0 on purpose: 1.8.0 has an [open bug](https://github.com/apache/age/i
 - The pictures: [files/data/pictures/sources.txt](files/data/pictures/sources.txt)
 
 ---
-Copyright 2026 Raghavendra Rao. Scripts: [Apache 2.0](../LICENSE). Text: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Pictures of machines, kettle, jug and beans: Wikimedia Commons, see [NOTICE](../NOTICE).
+Copyright 2026 Raghavendra Rao. Scripts: [Apache 2.0](../LICENSE). Text and overview picture: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Pictures of machines, kettle, jug and beans: Wikimedia Commons, see [NOTICE](../NOTICE).
