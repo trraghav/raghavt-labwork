@@ -1,0 +1,43 @@
+# Copyright 2026 Raghavendra Rao, https://raghavt.blog
+# SPDX-License-Identifier: Apache-2.0
+# Demo script, not for production. Use at your own risk.
+
+name: edb-rag-assistant
+
+services:
+  postgres:
+    # Community PostgreSQL 18 in EDB's image, with pgvector. AIDB runs the models inside this container.
+    image: docker.enterprisedb.com/k8s/postgresql:18.7-standard-ubi9@sha256:77cedf86872cca190907a355fa26d80ed3a088d81912f62688e02d2f92e7af8c
+    init: true
+    entrypoint: ["bash", "/lab/start.sh"]
+    working_dir: /lab
+    environment:
+      PGDATA: /var/lib/pgsql/data
+      PAGER: cat
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGDATABASE: shop
+    volumes:
+      - data:/var/lib/pgsql
+      # EDB ships these extensions as images that hold only their files.
+      - type: image
+        source: docker.enterprisedb.com/k8s/pgfs-pg:4.0.0-202612211217-18-el-9@sha256:ebf84a961b467ede7f48e2e43cec95f4255583ccbc7cfa3a0a6ad2e0f4868eed
+        target: /extensions/pgfs
+      - type: image
+        source: docker.enterprisedb.com/k8s/aidb-pg:7.11.0-202612212001-18-el-9@sha256:6430dd14fd65d35471009dc30784a32be6320adfa55117b11bbe17733935bffa
+        target: /extensions/aidb
+      - ./files:/lab:ro
+    healthcheck:
+      # Over TCP: while the shop is loaded, the server does not listen there. The pictures are loaded last.
+      test: ["CMD", "psql", "-h", "127.0.0.1", "-v", "ON_ERROR_STOP=1", "-tAc", "select 1 / count(*) from pictures"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+      start_interval: 1s
+    shm_size: 512m
+    mem_limit: 5632m
+    restart: "no"
+
+volumes:
+  data:

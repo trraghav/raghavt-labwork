@@ -1,0 +1,8 @@
+From Wikimedia Commons, public domain or CC0:
+espresso-machine.jpg    File:Quick Mill Omre Espresso Machine.jpg (CC0)
+kettle.jpg              File:Electric kettle phillips white.JPG (public domain)
+milk-jug.jpg            File:Square milk jug side.JPG (public domain)
+beans.jpg               File:Roasted coffee beans.jpg (public domain)
+Drawn for this lab:
+light-*.png             the pictures in the manual
+customer-red-light.png  the customer's photo, used only as the question

@@ -25,6 +25,7 @@ Scripts and steps from my blog posts at [raghavt.blog](https://raghavt.blog) and
 | [fraud-investigation](fraud-investigation/) | Find card fraud in Postgres with EDB Analytics Accelerator (PGAA) | [Read](https://raghavt.blog/finding-card-fraud-in-postgres-with-pgaa) | [Watch](https://www.youtube.com/watch?v=YfxSHpcsWTY) | **Mandatory** |
 | [fraud-agent](fraud-agent/) | An AI agent inside Postgres investigates a blocked card, with EDB Agent Factory (AIDB) | [Read](https://raghavt.blog/turn-postgres-into-an-ai-fraud-analyst-with-edb-extensions) | [Watch](https://www.youtube.com/watch?v=Am13gAejTKw) | **Mandatory** |
 | [five-rags](five-rags/) | The five types of RAG in Postgres (vector, hybrid, graph, agentic, multimodal), in open source and with EDB | [Read](https://raghavt.blog/5-types-of-rag-in-postgres-explained-simply-open-source-and-edb) | [Watch](https://www.youtube.com/watch?v=ResIivl391k) | Only for the EDB part |
+| [edb-rag-assistant](edb-rag-assistant/) | Why RAG gives old answers after a PDF changes, the fix, and four types of RAG in EDB Postgres (AIDB) | [Read](https://raghavt.blog/your-ai-is-reading-yesterdays-manual-4-types-of-rag-in-edb-postgres) | [Watch](https://www.youtube.com/watch?v=CsedM-BT3K0) | **Mandatory** |
 
 ## Download
 
