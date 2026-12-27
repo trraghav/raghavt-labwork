@@ -1,0 +1,11 @@
+# Copyright 2026 Raghavendra Rao, https://raghavt.blog
+# SPDX-License-Identifier: Apache-2.0
+# Demo script, not for production. Use at your own risk.
+#
+# Adds the image you built to the EDB database. Use it together with the main file; README.md has the command.
+services:
+  edb-postgres:
+    volumes:
+      - type: image
+        source: local/five-rags-vectorplus:0.1.0
+        target: /extensions/vectorplus

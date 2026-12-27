@@ -24,6 +24,7 @@ Scripts and steps from my blog posts at [raghavt.blog](https://raghavt.blog) and
 |---|---|---|---|---|
 | [fraud-investigation](fraud-investigation/) | Find card fraud in Postgres with EDB Analytics Accelerator (PGAA) | [Read](https://raghavt.blog/finding-card-fraud-in-postgres-with-pgaa) | [Watch](https://www.youtube.com/watch?v=YfxSHpcsWTY) | **Mandatory** |
 | [fraud-agent](fraud-agent/) | An AI agent inside Postgres investigates a blocked card, with EDB Agent Factory (AIDB) | [Read](https://raghavt.blog/turn-postgres-into-an-ai-fraud-analyst-with-edb-extensions) | [Watch](https://www.youtube.com/watch?v=Am13gAejTKw) | **Mandatory** |
+| [five-rags](five-rags/) | The five types of RAG in Postgres (vector, hybrid, graph, agentic, multimodal), in open source and with EDB | [Read](https://raghavt.blog/5-types-of-rag-in-postgres-explained-simply-open-source-and-edb) | [Watch](https://www.youtube.com/watch?v=ResIivl391k) | Only for the EDB part |
 
 ## Download
 
@@ -35,7 +36,7 @@ Or choose **Code > Download ZIP** at the top of this page. Then follow the READM
 
 ## EDB token
 
-Use cases marked **Mandatory** use EDB extensions, which Docker downloads from EDB's registry. You need your own EDB subscription token. This repository contains no token. Never commit or share yours.
+Use cases marked **Mandatory**, and the EDB part of five-rags, use EDB extensions, which Docker downloads from EDB's registry. You need your own EDB subscription token. This repository contains no token. Never commit or share yours.
 
 ## Copyright and license
 

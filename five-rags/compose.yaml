@@ -1,0 +1,134 @@
+# Copyright 2026 Raghavendra Rao, https://raghavt.blog
+# SPDX-License-Identifier: Apache-2.0
+# Demo script, not for production. Use at your own risk.
+
+name: five-rags
+
+# Two tracks, the same shop. Track A is open source only. Track B is EDB and needs a subscription token.
+# Start one track alone by naming its services; README.md has the commands.
+services:
+  # ---- Track A, open source
+  open-postgres:
+    image: pgvector/pgvector:1.0.0-pg18@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
+    # Community PostgreSQL 18 with pgvector. Apache AGE is mounted from its own image and found through these two paths.
+    # AGE 1.7.0, not 1.8.0: https://github.com/apache/age/issues/2500 (one kind of query stops the server).
+    command:
+      - postgres
+      - -c
+      - extension_control_path=$$system:/extensions/age/usr/share/postgresql/18
+      - -c
+      - dynamic_library_path=$$libdir:/extensions/age/usr/lib/postgresql/18/lib
+    environment:
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: shop
+      PAGER: cat
+      PGUSER: postgres
+      PGDATABASE: shop
+    volumes:
+      - open-data:/var/lib/postgresql
+      - type: image
+        source: apache/age:release_PG18_1.7.0@sha256:e7de1717e487dac7c1be93a1cd5360a2cf07ff4170342c2af2ac4713c21baf00
+        target: /extensions/age
+      - ./files:/lab:ro
+      - ./files/data/shop.sql:/docker-entrypoint-initdb.d/shop.sql:ro
+    healthcheck:
+      # Over TCP: while the seed runs, the server does not listen there. The pictures are loaded last.
+      test: ["CMD", "psql", "-h", "127.0.0.1", "-v", "ON_ERROR_STOP=1", "-tAc", "select 1 / count(*) from pictures"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+      start_interval: 1s
+    mem_limit: 512m
+    restart: "no"
+
+  # Runs the language model, the embedding model and the reranker on the CPU. It loads a model when a program first asks
+  # for it, and frees the memory after a minute without questions.
+  open-models:
+    image: ghcr.io/ggml-org/llama.cpp:server-v1.2.0@sha256:e3f7294ef852457f7eaebcd34bf021e26a5d3433d5f8f01183787debd3e109ca
+    command: ["--host", "0.0.0.0", "--port", "8080", "--models-preset", "/lab/open/models.ini"]
+    volumes:
+      - open-work:/work:ro
+      - ./files:/lab:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+      start_interval: 1s
+    mem_limit: 5g
+    restart: "no"
+
+  # The program around the database. Step 1 installs its libraries and downloads the models into /work.
+  open-app:
+    image: python:3.13.18-slim-trixie@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+    command: ["sleep", "infinity"]
+    init: true
+    depends_on:
+      open-postgres: {condition: service_healthy}
+      open-models: {condition: service_healthy}
+    working_dir: /lab/open
+    environment:
+      PATH: /work/venv/bin:/usr/local/bin:/usr/bin:/bin
+      PYTHONDONTWRITEBYTECODE: "1"
+      PGHOST: open-postgres
+      PGUSER: postgres
+      PGPASSWORD: demo
+      PGDATABASE: shop
+      MODELS_URL: http://open-models:8080
+      LANGSMITH_TRACING: "false"
+    volumes:
+      - open-work:/work
+      - ./files:/lab:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; [socket.create_connection(a, 2).close() for a in (('open-postgres', 5432), ('open-models', 8080))]"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+      start_interval: 1s
+    mem_limit: 2g
+    restart: "no"
+
+  # ---- Track B, EDB
+  edb-postgres:
+    # Community PostgreSQL 18 in EDB's image, with pgvector. AIDB runs the models inside this container.
+    image: docker.enterprisedb.com/k8s/postgresql:18.7-standard-ubi9@sha256:77cedf86872cca190907a355fa26d80ed3a088d81912f62688e02d2f92e7af8c
+    init: true
+    entrypoint: ["bash", "/lab/edb/start.sh"]
+    working_dir: /lab/edb
+    environment:
+      PGDATA: /var/lib/pgsql/data
+      PAGER: cat
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGDATABASE: shop
+    volumes:
+      - edb-data:/var/lib/pgsql
+      # EDB ships these extensions as images that hold only their files.
+      - type: image
+        source: docker.enterprisedb.com/k8s/pgfs-pg:4.0.0-202612211217-18-el-9@sha256:ebf84a961b467ede7f48e2e43cec95f4255583ccbc7cfa3a0a6ad2e0f4868eed
+        target: /extensions/pgfs
+      - type: image
+        source: docker.enterprisedb.com/k8s/aidb-pg:7.11.0-202612212001-18-el-9@sha256:6430dd14fd65d35471009dc30784a32be6320adfa55117b11bbe17733935bffa
+        target: /extensions/aidb
+      - type: image
+        source: docker.enterprisedb.com/k8s/age-pg:1.7.0.1-202611170251-18-el-9@sha256:489a9eec3190b6971b3ba3d43ffdf4e4db15fd213ceaa0b82bcb7bfa93d14434
+        target: /extensions/age
+      - ./files:/lab:ro
+    healthcheck:
+      test: ["CMD", "psql", "-h", "127.0.0.1", "-v", "ON_ERROR_STOP=1", "-tAc", "select 1 / count(*) from pictures"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+      start_interval: 1s
+    shm_size: 512m
+    mem_limit: 5632m
+    restart: "no"
+
+volumes:
+  open-data:
+  open-work:
+  edb-data:

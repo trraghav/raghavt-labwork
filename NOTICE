@@ -14,6 +14,14 @@ LICENSES
   International, https://creativecommons.org/licenses/by-nc/4.0/
 - Photo, logo, banner and buttons shown in the README: all rights reserved.
 
+PICTURES MADE BY OTHERS
+five-rags/files/data/pictures/, from Wikimedia Commons, not covered by the licenses above:
+- espresso-machine.jpg: "Quick Mill Omre Espresso Machine.jpg", CC0
+- kettle.jpg: "Electric kettle phillips white.JPG", public domain
+- milk-jug.jpg: "Square milk jug side.JPG", public domain
+- beans.jpg: "Roasted coffee beans.jpg", public domain
+The other pictures in that folder were drawn for the use case (Apache License 2.0).
+
 NOT COVERED
 Container images and software that the scripts download, including EDB software,
 are not part of this repository and keep their own licenses and terms.
