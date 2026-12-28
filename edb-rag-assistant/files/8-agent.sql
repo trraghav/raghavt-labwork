@@ -13,7 +13,7 @@ grant usage on schema aidb to manual_agent_reader;
 grant select on orders to manual_agent_reader;
 create role manual_searcher nologin;                        -- searching needs AIDB's own tables, so functions do it
 grant aidb_users to manual_searcher;
-grant select on rules, manuals, manual_chunks, manual_kb to manual_searcher;
+grant select on rules, manuals to manual_searcher;
 
 select aidb.create_pipeline(name => 'rules', source => 'rules', source_key_column => 'id', source_data_column => 'body',
   step_1 => 'KnowledgeBase', step_1_options => aidb.knowledge_base_config('bge-small-en-v1.5-f16', 'Text', 'Cosine'),
@@ -50,6 +50,8 @@ select error from aidb.create_agent(
     'If a result does not answer the question, search again with other words. '
     'Answer in at most 40 words, using only what the tools returned.');
 \endif
+-- Every time: a repeat of step 2 makes these two tables again, without the rights on them.
+grant select on manual_chunks, manual_kb to manual_searcher;
 \set agent repair_agent
 \set question 'I am Anna. My machine leaks. Is my repair free?'
 \ir ask-agent.sql
